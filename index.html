@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0726">
+<title>姜饼人的圣诞之行 · Gingerbread Christmas Journey</title>
+<meta name="description" content="跟着姜饼人，坐上沿着金色钢轨飞驰的青绿镶金小火车，穿过石板圣诞街与糖果小镇结界，驶过极光雪原，开向亮着灯的姜饼屋。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- 加载动画：白色背景 + 圣诞老人驾麋鹿车随进度条一起前进 -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="load-snow" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="load-inner">
+      <div class="load-badge" aria-hidden="true">✦ Merry Christmas ✦</div>
+      <div class="load-title">姜饼人的圣诞之行</div>
+      <div class="load-sub">圣诞老人正驾着麋鹿车，为小火车点亮沿途的灯…</div>
+      <div class="load-track" aria-hidden="true">
+        <div class="load-fill" id="load-fill"></div>
+        <div class="load-rider" id="load-rider">
+          <svg viewBox="0 0 320 118" xmlns="http://www.w3.org/2000/svg">
+            <!-- 缰绳 -->
+            <path d="M168 66 Q218 52 272 58" fill="none" stroke="#D9A05B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 4"/>
+            <path d="M168 74 Q220 66 268 64" fill="none" stroke="#D9A05B" stroke-width="2" stroke-linecap="round"/>
+            <!-- 麋鹿 -->
+            <g>
+              <rect x="230" y="78" width="6" height="26" rx="3" fill="#9C623D"/>
+              <rect x="246" y="78" width="6" height="26" rx="3" fill="#8A522F"/>
+              <rect x="264" y="78" width="6" height="26" rx="3" fill="#9C623D"/>
+              <rect x="278" y="78" width="6" height="26" rx="3" fill="#8A522F"/>
+              <ellipse cx="256" cy="69" rx="29" ry="17" fill="#B97A4E"/>
+              <ellipse cx="256" cy="72" rx="22" ry="11" fill="#D7A374"/>
+              <circle cx="230" cy="62" r="6" fill="#F4E2C8"/>
+              <path d="M277 64 L287 48 Q292 40 301 42 Q307 44 305 51 Q303 57 296 58 L293 66 Q288 74 277 73 Z" fill="#B97A4E"/>
+              <ellipse cx="298" cy="53" rx="5" ry="4" fill="#E8455A"/>
+              <circle cx="296" cy="51.5" r="1.6" fill="#FFF"/>
+              <circle cx="292" cy="48" r="1.7" fill="#3B2A24"/>
+              <path d="M288 42 Q284 28 276 26 M288 42 Q292 28 299 25 M283 34 L276 34 M295 34 L302 33" fill="none" stroke="#8A522F" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M282 66 Q276 62 270 60" fill="none" stroke="#2F9E7A" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <!-- 雪橇滑板与车身 -->
+            <path d="M18 102 Q100 110 198 102 Q212 100 212 91" fill="none" stroke="#D9A05B" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M34 98 L34 86 M176 98 L176 86" stroke="#D9A05B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M30 76 Q34 94 56 94 L166 94 Q189 94 192 74 Q182 76 174 72 L46 72 Q36 72 30 76 Z" fill="#E8455A" stroke="#C42E46" stroke-width="2"/>
+            <path d="M36 74 Q38 88 56 88 L166 88 Q180 88 184 76" fill="none" stroke="#FFF6E5" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M192 74 Q202 62 200 54" fill="none" stroke="#E8455A" stroke-width="5" stroke-linecap="round"/>
+            <!-- 礼物袋与礼盒 -->
+            <rect x="48" y="56" width="18" height="17" rx="4" fill="#2F9E7A"/>
+            <path d="M57 56 L57 73 M48 64 L66 64" stroke="#FFF6E5" stroke-width="2.6"/>
+            <rect x="68" y="60" width="14" height="13" rx="3" fill="#F6B94C"/>
+            <path d="M75 60 L75 73" stroke="#FFF6E5" stroke-width="2.4"/>
+            <!-- 圣诞老人 -->
+            <path d="M104 72 Q104 46 124 46 Q144 46 144 72 Z" fill="#E8455A"/>
+            <path d="M104 70 L144 70" stroke="#FFF6E5" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="124" cy="72" r="4.5" fill="#3B2A24"/>
+            <circle cx="124" cy="36" r="13" fill="#FFE2BE"/>
+            <path d="M114 39 Q124 56 134 39 Q130 46 124 46 Q118 46 114 39 Z" fill="#FFF9EF"/>
+            <circle cx="119" cy="35" r="1.6" fill="#3B2A24"/>
+            <circle cx="129" cy="35" r="1.6" fill="#3B2A24"/>
+            <circle cx="124" cy="31" r="2.4" fill="#FFB6A8"/>
+            <path d="M110 29 Q114 16 126 16 Q137 16 138 28 Z" fill="#E8455A"/>
+            <path d="M109 29 Q123 33 139 28" fill="none" stroke="#FFF9EF" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="139" cy="16" r="5" fill="#FFF9EF"/>
+          </svg>
+        </div>
+      </div>
+      <div class="load-pct" id="load-pct">0%</div>
+    </div>
+  </div>
+
+  <canvas id="scene" aria-label="姜饼人的圣诞之行场景"></canvas>
+
+  <div id="hud">
+    <header id="brand">
+      <div class="mark" aria-hidden="true">✦</div>
+      <div>
+        <div class="t1">姜饼人的圣诞之行</div>
+        <div class="t2">GINGERBREAD CHRISTMAS JOURNEY</div>
+      </div>
+    </header>
+
+    <!-- 左侧背景音乐控制：喇叭开关 + 可拖动音量滑块 -->
+    <div id="music-dock" role="group" aria-label="背景音乐控制">
+      <button id="sound-btn" type="button" aria-label="背景音乐开关：已开启" aria-pressed="true" title="背景音乐：开（点击关闭）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/>
+          <path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6"/>
+          <path class="wave" d="M18.2 6.4a8 8 0 0 1 0 11.2"/>
+          <path class="slash" d="M4 4l16 16"/>
+        </svg>
+      </button>
+      <div class="music-track">
+        <input id="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音乐音量" title="上下拖动调节音乐音量（滚轮也可以）">
+      </div>
+      <span id="music-pct" aria-hidden="true">55%</span>
+    </div>
+
+    <div id="top-actions" role="group" aria-label="快捷操作">
+      <button id="pause-btn" class="top-btn" type="button" aria-pressed="false" title="暂停 / 继续">
+        <span class="ico" aria-hidden="true">⏸</span><span class="lbl">暂停</span>
+      </button>
+      <button id="restart-top-btn" class="top-btn" type="button" title="重新开始">
+        <span class="ico" aria-hidden="true">↻</span><span class="lbl">重新开始</span>
+      </button>
+      <button id="github-btn" class="top-btn" type="button" title="查看 GitHub 仓库">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="lbl">Github</span>
+      </button>
+    </div>
+
+    <div id="rail-progress" aria-label="旅程进度">
+      <span class="rail-dot" data-i="0" title="1. 个人简历">1</span>
+      <span class="rail-dot" data-i="1" title="2. 香农-韦弗传播模式 交互知识图解">2</span>
+      <span class="rail-dot" data-i="2" title="3. 名著介绍">3</span>
+      <span class="rail-dot" data-i="3" title="4. 书籍介绍">4</span>
+      <span class="rail-dot" data-i="4" title="5. 喜鹊谋杀案PPT">5</span>
+      <span id="rail-marker" aria-hidden="true"></span>
+    </div>
+
+    <div id="console" aria-label="驾驶控制台">
+      <div id="mode-switch" role="group" aria-label="驾驶模式">
+        <button id="mode-auto" class="mode-btn" type="button" aria-pressed="true"><span class="lamp" aria-hidden="true"></span>自动巡航</button>
+        <button id="mode-manual" class="mode-btn" type="button" aria-pressed="false"><span class="lamp" aria-hidden="true"></span>手动驾驶</button>
+      </div>
+      <div id="dpad" role="group" aria-label="方向键">
+        <button class="dpad-btn up" id="btn-up" type="button" aria-label="前进 / 加速">▲</button>
+        <button class="dpad-btn left" id="btn-left" type="button" aria-label="向左压弯">◀</button>
+        <button class="dpad-btn right" id="btn-right" type="button" aria-label="向右压弯">▶</button>
+        <button class="dpad-btn down" id="btn-down" type="button" aria-label="减速 / 后退">▼</button>
+        <div class="dpad-hub" aria-hidden="true">✦</div>
+      </div>
+    </div>
+
+    <div id="hint" role="status" aria-live="polite"></div>
+
+    <!-- 礼物盒上方的小名牌（由 app.js 按三维位置投影到屏幕上） -->
+    <div id="box-labels" aria-hidden="true"></div>
+
+    <!-- 起点 → 第 1 站之间的功能简介（可点右上角 × 提前收起） -->
+    <aside id="ride-intro" aria-label="功能简介" hidden>
+      <button id="intro-close" type="button" aria-label="关闭功能简介" title="收起">×</button>
+      <div class="ri-title"><span aria-hidden="true">✦</span> 乘车小指南 <span aria-hidden="true">✦</span></div>
+      <ul class="ri-list">
+        <li><b>自动巡航</b>列车自己向前开，到站停稳；点发光的礼物盒打开作品</li>
+        <li><b>手动驾驶</b>点一下走一小步，连点一直向前，← → 压弯</li>
+        <li><b>小玩法</b>点姜饼人回头招手 · 左侧调音乐 · 右上角暂停 / 重开</li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- 开场 -->
+  <div id="start-screen" class="overlay">
+    <div class="start-card" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="start-kicker">GINGERBREAD CHRISTMAS JOURNEY · 2026</div>
+      <h1 class="start-title" id="start-title">姜饼人的圣诞之行</h1>
+      <p class="start-sub">跟着姜饼人，坐上亮着金色钢轨的小火车，穿过石板圣诞街与糖果小镇结界，驶向极光雪原。<br>五个站点亮着五只礼物盒，每一站都藏着一件作品。</p>
+      <div class="start-keys" aria-hidden="true">
+        <span><b>↑</b> 点一下走一小步 · 连点一直向前</span>
+        <span><b>←</b><b>→</b> 姜饼人压弯</span>
+        <span><b>礼物盒</b> 到站后点击打开</span>
+        <span><b>点姜饼人</b> 他会回头招手</span>
+      </div>
+      <div class="start-actions">
+        <button id="start-auto" class="btn btn-primary" type="button">自动巡航发车</button>
+        <button id="start-manual" class="btn btn-ghost" type="button">手动驾驶出发</button>
+      </div>
+      <div class="start-foot">声音与背景音乐默认开启 · 左侧可开关音乐、拖动调节音量 · 右上角可暂停、重新开始或查看 Github</div>
+    </div>
+  </div>
+
+  <!-- 到站指示牌 -->
+  <div id="sign-layer" hidden>
+    <div class="placard" role="dialog" aria-modal="true" aria-labelledby="sign-title">
+      <span class="tag" id="sign-cat">第 1 站</span>
+      <h2 id="sign-title">个人简历</h2>
+      <p class="en" id="sign-en">PERSONAL RESUME</p>
+      <p class="cat">前方的礼物盒已经打开了。</p>
+      <div class="orn" aria-hidden="true">✦</div>
+      <div class="actions">
+        <button id="sign-enter" class="btn" type="button">进入</button>
+        <button id="sign-skip" class="btn" type="button">跳过</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作品展示：礼物盒里的网页全屏装进来 -->
+  <div id="work-view" hidden>
+    <section class="work-stage" role="dialog" aria-modal="true" aria-labelledby="work-title">
+      <header class="work-bar">
+        <div class="work-bar-l">
+          <span class="badge" id="work-badge">第 1 站</span>
+          <div class="work-bar-t">
+            <h2 id="work-title">个人简历</h2>
+            <p class="en" id="work-en">PERSONAL RESUME</p>
+          </div>
+        </div>
+        <div class="work-bar-r">
+          <button id="work-blank" class="btn btn-ghost" type="button" title="在新标签页里单独打开这个网页">新标签页打开</button>
+          <button id="work-back" class="btn btn-primary" type="button">返回航线</button>
+        </div>
+      </header>
+      <div class="work-frame-wrap">
+        <iframe id="work-frame" title="礼物盒里的作品网页" src="about:blank" allowfullscreen></iframe>
+        <div class="work-loading" id="work-loading" hidden><i class="spinner" aria-hidden="true"></i><span>正在打开网页…</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 终点 -->
+  <div id="ending" class="overlay" hidden>
+    <div class="end-card">
+      <div class="start-kicker">JOURNEY COMPLETE</div>
+      <h2>旅程终点 · 姜饼屋到了</h2>
+      <p>谢谢你陪姜饼人走完这次圣诞之行。你在这条路上遇见过的作品：</p>
+      <div class="end-list" id="end-list"></div>
+      <button id="restart" class="btn btn-primary" type="button">再坐一次</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/post.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/world.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
